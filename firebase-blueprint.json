@@ -1,0 +1,185 @@
+{
+  "entities": {
+    "Enrolment": {
+      "title": "Enrolment",
+      "description": "Student registration and payment accounts",
+      "type": "object",
+      "properties": {
+        "regId": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "createdAtFormatted": { "type": "string" },
+        "course": { "type": "string" },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "fatherName": { "type": "string" },
+        "cnic": { "type": "string" },
+        "mobile": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "gender": { "type": "string" },
+        "civilStatus": { "type": "string" },
+        "laptop": { "type": "string" },
+        "paymentPlan": { "type": "string" },
+        "baseFee": { "type": "number" },
+        "discount": { "type": "number" },
+        "laptopFee": { "type": "number" },
+        "totalFee": { "type": "number" },
+        "nextDueDate": { "type": "string" },
+        "status": { "type": "string" },
+        "city": { "type": "string" },
+        "dob": { "type": "string" },
+        "milCategory": { "type": "string" },
+        "milRank": { "type": "string" },
+        "milUnit": { "type": "string" },
+        "milName": { "type": "string" },
+        "milStation": { "type": "string" },
+        "milRelation": { "type": "string" },
+        "createdByUsername": { "type": "string" },
+        "createdByRole": { "type": "string" },
+        "paidAmount": { "type": "number" },
+        "paymentHistory": { "type": "array" },
+        "batchId": { "type": "string" },
+        "batchName": { "type": "string" }
+      },
+      "required": ["regId", "firstName", "lastName", "cnic", "mobile", "course", "totalFee"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Role-based system staff logins",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "username": { "type": "string" },
+        "passwordInput": { "type": "string" },
+        "role": { "type": "string" },
+        "course": { "type": "string" }
+      },
+      "required": ["id", "username", "passwordInput", "role"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Educational training tracks",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "baseFee": { "type": "number" },
+        "minFee": { "type": "number" },
+        "instructorName": { "type": "string" },
+        "classRoom": { "type": "string" }
+      },
+      "required": ["id", "name", "baseFee"]
+    },
+    "Batch": {
+      "title": "Batch",
+      "description": "Class session timeline configurations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "morningCourses": { "type": "array" },
+        "noonCourses": { "type": "array" },
+        "eveningCourses": { "type": "array" }
+      },
+      "required": ["id", "name"]
+    },
+    "HallBooking": {
+      "title": "HallBooking",
+      "description": "Seminar and venue room reservations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "companyName": { "type": "string" },
+        "personName": { "type": "string" },
+        "bookingFor": { "type": "string" },
+        "price": { "type": "number" },
+        "duration": { "type": "string" },
+        "eventType": { "type": "string" },
+        "seatingCapacity": { "type": "number" },
+        "eventDate": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "venueRoom": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "companyName", "personName", "price", "eventDate", "timeSlot", "venueRoom"]
+    },
+    "AttendanceLog": {
+      "title": "AttendanceLog",
+      "description": "Daily student attendance records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "courseName": { "type": "string" },
+        "batchId": { "type": "string" },
+        "date": { "type": "string" },
+        "records": { "type": "object" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "courseName", "batchId", "date", "records"]
+    },
+    "Startup": {
+      "title": "Startup",
+      "description": "Incubated startup directory profiles",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "founder": { "type": "string" },
+        "deskNumber": { "type": "string" },
+        "monthlyRent": { "type": "number" },
+        "joinedDate": { "type": "string" }
+      },
+      "required": ["id", "name", "founder", "monthlyRent"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Assigned technology assets and hardware items",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "serial": { "type": "string" },
+        "name": { "type": "string" },
+        "custodian": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "serial", "name", "status"]
+    }
+  },
+  "firestore": {
+    "/enrolments/{regId}": {
+      "schema": "Enrolment",
+      "description": "Student registration collection"
+    },
+    "/employees/{empId}": {
+      "schema": "Employee",
+      "description": "Operational employee directory"
+    },
+    "/courses/{courseId}": {
+      "schema": "Course",
+      "description": "Course curriculum master records"
+    },
+    "/batches/{batchId}": {
+      "schema": "Batch",
+      "description": "Chronological system batches"
+    },
+    "/hallBookings/{bookingId}": {
+      "schema": "HallBooking",
+      "description": "Venue reservation collection"
+    },
+    "/attendanceLogs/{logId}": {
+      "schema": "AttendanceLog",
+      "description": "Student daily attendance logs"
+    },
+    "/startups/{startupId}": {
+      "schema": "Startup",
+      "description": "Co-offices startup desks listing"
+    },
+    "/inventory/{itemId}": {
+      "schema": "InventoryItem",
+      "description": "Core physical hardware tracking inventory"
+    }
+  }
+}
